@@ -97,10 +97,15 @@ window.FABIOS = {
    "data": "2026-12-09T19:36"
   },
   {
+   "src": "img/2026-12-09-1938-fabio-demiurgo-exotico.jpg",
+   "tema": "Demiurgo (exótico)",
+   "data": "2026-12-09T19:38"
+  },
+  {
    "src": "img/2026-12-09-1806-motoboy-de-delivery.jpg",
    "tema": "Motoboy de delivery",
    "data": "2026-12-09T18:06"
   }
  ],
- "atualizado": "2026-12-09T19:37"
+ "atualizado": "2026-12-09T19:38"
 };
