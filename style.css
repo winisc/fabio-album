@@ -67,7 +67,7 @@ body {
   font-variation-settings: "wdth" 75;
   line-height: .86;
   letter-spacing: -.02em;
-  max-width: 7ch;
+  max-width: 9ch;
 }
 
 .count {
@@ -76,6 +76,20 @@ body {
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
+
+.next { margin: .75rem 0 .25rem; }
+.next-label { margin: 0; font-size: var(--step-1); font-weight: 600; }
+.next-time {
+  margin: 0;
+  font-size: clamp(2.75rem, 6.5vw, 5rem);
+  font-weight: 800;
+  font-stretch: 75%;
+  font-variation-settings: "wdth" 75;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -.01em;
+}
+.next-time.waiting { font-size: var(--step-2); line-height: 1.2; }
 
 .intro { margin: 0; max-width: 34ch; font-size: var(--step-1); line-height: 1.4; }
 
