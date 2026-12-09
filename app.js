@@ -138,7 +138,9 @@
   }
 
   function renderGrid() {
-    visible = query ? fabios.filter((f) => norm(f.tema).includes(query)) : fabios;
+    // o Fabio do dia (o mais recente) fica só no destaque do topo, fora da lista
+    const list = fabios.slice(0, -1);
+    visible = query ? list.filter((f) => norm(f.tema).includes(query)) : list;
     if (mobile.matches) visible = [...visible].reverse();
     const grid = $("grid");
     grid.replaceChildren();
@@ -155,7 +157,7 @@
     });
 
     const empty = $("empty");
-    empty.hidden = visible.length > 0;
+    empty.hidden = visible.length > 0 || (!query && fabios.length > 0);
     if (!empty.hidden) {
       empty.textContent = query
         ? `Nenhum Fabio com "${$("search").value.trim()}" ainda. Tente outro tema.`
