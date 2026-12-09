@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Álbum do Fabio</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#E59A55">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="wall">
+    <div class="wall-left">
+      <h1 class="title">Álbum do Fabio</h1>
+      <p class="count" id="count"></p>
+      <p class="intro">Todo dia às 10h sai um Fabio novo. Clique em qualquer figurinha para ver grande.</p>
+    </div>
+    <div class="wall-right">
+      <figure class="today" id="today"></figure>
+    </div>
+  </header>
+
+  <main>
+    <div class="filters">
+      <label class="search">
+        <span class="visually-hidden">Buscar por tema</span>
+        <input type="search" id="search" placeholder="Buscar tema: pirata, viking…" autocomplete="off">
+      </label>
+    </div>
+
+    <section class="page" aria-label="Todas as figurinhas">
+      <ol class="grid" id="grid"></ol>
+    </section>
+
+    <p class="empty" id="empty" hidden></p>
+  </main>
+
+  <footer class="foot" id="foot"></footer>
+
+  <dialog class="viewer" id="viewer" aria-label="Figurinha ampliada">
+    <button class="viewer-close" id="v-close" aria-label="Fechar">×</button>
+    <button class="viewer-nav prev" id="v-prev" aria-label="Anterior">‹</button>
+    <figure>
+      <img id="v-img" alt="">
+      <figcaption><strong id="v-title"></strong><span id="v-meta"></span></figcaption>
+    </figure>
+    <button class="viewer-nav next" id="v-next" aria-label="Próxima">›</button>
+  </dialog>
+
+  <script src="fabios.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
