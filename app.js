@@ -244,20 +244,53 @@
     if (e.key === "ArrowRight") show(vIdx + 1);
   });
 
-  // arrastar o dedo para os lados troca de Fabio
-  let touchX = null;
-  let touchY = null;
+  // arrastar o dedo para os lados: a figurinha acompanha o dedo e, ao soltar, troca de Fabio
+  const vImg = $("v-img");
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  let drag = null; // { x, y, dx, horizontal }
+
+  const setImg = (dx, animate) => {
+    vImg.style.transition = animate ? "transform .2s ease-out, opacity .2s ease-out" : "none";
+    vImg.style.transform = dx ? `translateX(${dx}px) rotate(${dx / 35}deg)` : "";
+    vImg.style.opacity = dx ? String(Math.max(0.35, 1 - Math.abs(dx) / 500)) : "";
+  };
+
   $("v-fig").addEventListener("touchstart", (e) => {
-    touchX = e.touches[0].clientX;
-    touchY = e.touches[0].clientY;
+    if (vList.length < 2 || e.touches.length > 1) return;
+    drag = { x: e.touches[0].clientX, y: e.touches[0].clientY, dx: 0, horizontal: null };
+    setImg(0, false);
   }, { passive: true });
-  $("v-fig").addEventListener("touchend", (e) => {
-    if (touchX === null || vList.length < 2) return;
-    const dx = e.changedTouches[0].clientX - touchX;
-    const dy = e.changedTouches[0].clientY - touchY;
-    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) show(vIdx + (dx < 0 ? 1 : -1));
-    touchX = touchY = null;
+
+  $("v-fig").addEventListener("touchmove", (e) => {
+    if (!drag) return;
+    const dx = e.touches[0].clientX - drag.x;
+    const dy = e.touches[0].clientY - drag.y;
+    if (drag.horizontal === null && Math.hypot(dx, dy) > 8) drag.horizontal = Math.abs(dx) > Math.abs(dy);
+    if (!drag.horizontal) return;
+    drag.dx = dx;
+    setImg(dx, false);
   }, { passive: true });
+
+  const endDrag = () => {
+    if (!drag) return;
+    const { dx, horizontal } = drag;
+    drag = null;
+    if (!horizontal || Math.abs(dx) < 70) return setImg(0, true); // não passou do limite: volta
+    const dir = dx < 0 ? 1 : -1; // arrastou para a esquerda = próximo
+    if (reduceMotion.matches) {
+      setImg(0, false);
+      return show(vIdx + dir);
+    }
+    setImg(-dir * window.innerWidth, true); // sai pelo lado arrastado
+    setTimeout(() => {
+      show(vIdx + dir);
+      setImg(dir * window.innerWidth * 0.6, false); // a próxima entra pelo outro lado
+      vImg.getBoundingClientRect(); // aplica a posição antes de animar
+      setImg(0, true);
+    }, 200);
+  };
+  $("v-fig").addEventListener("touchend", endDrag, { passive: true });
+  $("v-fig").addEventListener("touchcancel", endDrag, { passive: true });
 
   // link direto (…#fabio-3) abre aquele Fabio
   function openFromHash() {
