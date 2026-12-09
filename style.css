@@ -256,7 +256,7 @@ main { padding: 0 clamp(1.25rem, 5vw, 4.5rem) 4rem; }
   display: grid;
   grid-template-columns: 5.5rem minmax(0, 1fr) 5.5rem;
   grid-template-rows: auto minmax(0, 1fr);
-  grid-template-areas: "top top top" "prev fig next";
+  grid-template-areas: "top top top" ". fig .";
 }
 .viewer::backdrop { background: transparent; }
 
@@ -280,7 +280,10 @@ main { padding: 0 clamp(1.25rem, 5vw, 4.5rem) 4rem; }
   min-height: 0;
   padding: .5rem 0 1.5rem;
   touch-action: pan-y;
+  outline: none;
 }
+/* no PC as setas ocupam as laterais da tela inteira (posicionadas em relação ao diálogo) */
+.viewer-photo { display: contents; }
 .viewer img {
   max-width: 100%;
   max-height: calc(100dvh - 15rem);
@@ -304,25 +307,26 @@ main { padding: 0 clamp(1.25rem, 5vw, 4.5rem) 4rem; }
 .viewer-close {
   width: 3rem;
   height: 3rem;
-  font-size: 2.25rem;
+  font-size: 2.5rem;
   line-height: 1;
-  border-radius: 999px;
+  opacity: .8;
 }
-.viewer-close:hover { background: rgba(255, 253, 246, .1); }
+.viewer-close:hover { opacity: 1; }
 
 .viewer-nav {
+  position: absolute;
+  top: 4rem;
+  bottom: 0;
+  width: 5.5rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: .4rem;
-  font-weight: 600;
 }
-.viewer-nav.prev { grid-area: prev; }
-.viewer-nav.next { grid-area: next; }
+.viewer-nav.prev { left: 0; }
+.viewer-nav.next { right: 0; }
 .viewer-nav [aria-hidden] { font-size: 3.5rem; line-height: 1; }
 .viewer-nav:hover { background: rgba(255, 253, 246, .06); }
 .viewer-nav[hidden] { display: none; }
-.nav-text { display: none; }
 
 .viewer-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; }
 .btn {
@@ -368,21 +372,33 @@ main { padding: 0 clamp(1.25rem, 5vw, 4.5rem) 4rem; }
   .wall-left { padding-top: 3rem; }
   .wall-right { background: var(--parede-cinza); padding-top: 3rem; }
   .viewer[open] {
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: auto minmax(0, 1fr) auto;
-    grid-template-areas: "top top" "fig fig" "prev next";
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-areas: "top" "fig";
   }
   .viewer-fig { padding: 0 .75rem 1rem; }
   .viewer img { width: 100%; max-height: calc(100dvh - 17rem); border-width: .4rem; }
   .viewer figcaption strong { font-size: var(--step-1); }
   .viewer-actions { width: 100%; }
   .viewer-actions .btn { flex: 1; }
+  .viewer-photo { display: block; position: relative; width: 100%; }
+  .viewer-photo img { display: block; margin: 0 auto; }
   .viewer-nav {
-    min-height: 3.5rem;
-    border-top: 1px solid rgba(255, 253, 246, .18);
-    padding-bottom: env(safe-area-inset-bottom);
+    top: 0;
+    bottom: 0;
+    width: 3.25rem; /* área de toque: a lateral da foto inteira */
+    background: none;
   }
-  .viewer-nav.prev { border-right: 1px solid rgba(255, 253, 246, .18); }
-  .viewer-nav [aria-hidden] { font-size: 2rem; }
-  .nav-text { display: inline; }
+  .viewer-nav:hover { background: none; }
+  .viewer-nav [aria-hidden] {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding-bottom: .2rem;
+    font-size: 1.9rem;
+    border-radius: 999px;
+    background: rgba(34, 30, 26, .55);
+    color: var(--papel);
+  }
 }
