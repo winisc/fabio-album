@@ -27,14 +27,74 @@ window.FABIOS = {
    "data": "2026-12-09T15:30"
   },
   {
-   "src": "img/2026-12-09-1932-fabio-anuncio-42-hostel-hoje.jpg",
-   "tema": "Anúncio 42 hostel hoje",
-   "data": "2026-12-09T19:32"
+   "src": "img/2026-12-09-1857-fabio-procurado-por-larpar-demais.jpg",
+   "tema": "Procurado por larpar demais",
+   "data": "2026-12-09T18:57"
   },
   {
-   "src": "img/2026-12-09-1932-fabio-cerveja-e-cigarro.jpg",
+   "src": "img/2026-12-09-1857-fabio-sedutor.jpg",
+   "tema": "Sedutor",
+   "data": "2026-12-09T18:57"
+  },
+  {
+   "src": "img/2026-12-09-1858-fabio-na-janela.jpg",
+   "tema": "Na janela",
+   "data": "2026-12-09T18:58"
+  },
+  {
+   "src": "img/2026-12-09-1858-fabio-procurado.jpg",
+   "tema": "Procurado",
+   "data": "2026-12-09T18:58"
+  },
+  {
+   "src": "img/2026-12-09-1931-fabio-anuncio-42-hostel-hoje.jpg",
+   "tema": "Anúncio 42 hostel hoje",
+   "data": "2026-12-09T19:31"
+  },
+  {
+   "src": "img/2026-12-09-1931-fabio-cerveja-e-cigarro.jpg",
    "tema": "Cerveja e cigarro",
-   "data": "2026-12-09T19:32"
+   "data": "2026-12-09T19:31"
+  },
+  {
+   "src": "img/2026-12-09-1933-fabio-vitoria-oi.jpg",
+   "tema": "Vitória oi",
+   "data": "2026-12-09T19:33"
+  },
+  {
+   "src": "img/2026-12-09-1933-fabio-black-hole.jpg",
+   "tema": "Black hole",
+   "data": "2026-12-09T19:33"
+  },
+  {
+   "src": "img/2026-12-09-1933-fabio-cuck.jpg",
+   "tema": "Cuck",
+   "data": "2026-12-09T19:33"
+  },
+  {
+   "src": "img/2026-12-09-1933-fabio-prato-de-comida-so-migalha.jpg",
+   "tema": "Prato de comida só migalha",
+   "data": "2026-12-09T19:33"
+  },
+  {
+   "src": "img/2026-12-09-1934-fabio-cerveja.jpg",
+   "tema": "Cerveja",
+   "data": "2026-12-09T19:34"
+  },
+  {
+   "src": "img/2026-12-09-1935-fabio-42-anuncio.jpg",
+   "tema": "42 anúncio",
+   "data": "2026-12-09T19:35"
+  },
+  {
+   "src": "img/2026-12-09-1936-fabio-bandeira-de-israel.jpg",
+   "tema": "Bandeira de Israel",
+   "data": "2026-12-09T19:36"
+  },
+  {
+   "src": "img/2026-12-09-1936-fabio-mini-black-hole.jpg",
+   "tema": "Mini black hole",
+   "data": "2026-12-09T19:36"
   },
   {
    "src": "img/2026-12-09-1806-motoboy-de-delivery.jpg",
@@ -42,5 +102,5 @@ window.FABIOS = {
    "data": "2026-12-09T18:06"
   }
  ],
- "atualizado": "2026-12-09T19:32"
+ "atualizado": "2026-12-09T19:37"
 };
