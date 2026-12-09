@@ -219,14 +219,15 @@ main { padding: 0 clamp(1.25rem, 5vw, 4.5rem) 4rem; }
   color: inherit;
   font: inherit;
   text-align: left;
-  cursor: zoom-in;
+  cursor: pointer;
 }
 .grid button.stick-btn:hover .sticker,
 .grid button.stick-btn:focus-visible .sticker {
-  transform: rotate(0deg) translateY(-3px);
+  transform: rotate(0deg) translateY(-8px);
+  box-shadow: 0 1px 0 rgba(34, 30, 26, .2), 0 16px 26px -10px rgba(34, 30, 26, .5);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .grid .sticker { transition: transform .18s ease; }
+  .grid .sticker { transition: transform .18s ease, box-shadow .18s ease; }
 }
 
 .empty { margin: 3rem 0; font-size: var(--step-1); max-width: 50ch; }

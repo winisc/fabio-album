@@ -72,7 +72,7 @@
       return;
     }
     const st = stickerEl(latest, hasToday() ? "Fabio de hoje" : "Último Fabio");
-    st.style.cursor = "zoom-in";
+    st.style.cursor = "pointer";
     st.addEventListener("click", () => openInOrder(latest));
     today.append(st);
   }
