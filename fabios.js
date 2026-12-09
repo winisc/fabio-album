@@ -102,10 +102,15 @@ window.FABIOS = {
    "data": "2026-12-09T19:38"
   },
   {
+   "src": "img/2026-12-09-1946-fabio-natalino-edicao-limitada.jpg",
+   "tema": "Natalino edição limitada",
+   "data": "2026-12-09T19:46"
+  },
+  {
    "src": "img/2026-12-09-1806-motoboy-de-delivery.jpg",
    "tema": "Motoboy de delivery",
    "data": "2026-12-09T18:06"
   }
  ],
- "atualizado": "2026-12-09T19:38"
+ "atualizado": "2026-12-09T19:46"
 };
