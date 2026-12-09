@@ -242,30 +242,53 @@ main { padding: 0 clamp(1.25rem, 5vw, 4.5rem) 4rem; }
 .viewer {
   width: 100vw;
   height: 100vh;
+  height: 100dvh;
   max-width: none;
   max-height: none;
   margin: 0;
   padding: 0;
   border: 0;
-  background: rgba(34, 30, 26, .92);
+  background: rgba(34, 30, 26, .96);
   color: var(--papel);
+  overscroll-behavior: contain;
 }
-.viewer[open] { display: grid; grid-template-columns: 4rem 1fr 4rem; align-items: center; }
+.viewer[open] {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr) 5.5rem;
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas: "top top top" "prev fig next";
+}
 .viewer::backdrop { background: transparent; }
 
-.viewer figure {
+.viewer-top {
+  grid-area: top;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: .5rem .75rem .25rem 1.5rem;
+}
+.viewer-pos { font-variant-numeric: tabular-nums; opacity: .7; }
+
+.viewer-fig {
+  grid-area: fig;
   margin: 0;
-  display: grid;
-  justify-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   gap: .9rem;
-  padding: 1.5rem 0;
+  min-height: 0;
+  padding: .5rem 0 1.5rem;
+  touch-action: pan-y;
 }
 .viewer img {
   max-width: 100%;
-  max-height: calc(100vh - 8rem);
+  max-height: calc(100dvh - 15rem);
+  min-height: 0;
   object-fit: contain;
   border: .55rem solid var(--papel);
   border-radius: 6px;
+  background: var(--parede-cinza);
 }
 .viewer figcaption { display: grid; justify-items: center; gap: .1rem; text-align: center; }
 .viewer figcaption strong { font-size: var(--step-2); font-weight: 700; line-height: 1.15; }
@@ -278,15 +301,65 @@ main { padding: 0 clamp(1.25rem, 5vw, 4.5rem) 4rem; }
   border: 0;
   cursor: pointer;
 }
-.viewer-nav { font-size: 3rem; line-height: 1; height: 100%; }
-.viewer-nav:hover { background: rgba(255, 253, 246, .06); }
 .viewer-close {
-  position: absolute;
-  top: .5rem;
-  right: 1rem;
-  font-size: 2.5rem;
+  width: 3rem;
+  height: 3rem;
+  font-size: 2.25rem;
   line-height: 1;
+  border-radius: 999px;
 }
+.viewer-close:hover { background: rgba(255, 253, 246, .1); }
+
+.viewer-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  font-weight: 600;
+}
+.viewer-nav.prev { grid-area: prev; }
+.viewer-nav.next { grid-area: next; }
+.viewer-nav [aria-hidden] { font-size: 3.5rem; line-height: 1; }
+.viewer-nav:hover { background: rgba(255, 253, 246, .06); }
+.viewer-nav[hidden] { display: none; }
+.nav-text { display: none; }
+
+.viewer-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: .5rem 1.4rem;
+  border: 2px solid var(--papel);
+  border-radius: 999px;
+  background: var(--papel);
+  color: var(--tinta);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+.viewer .btn-outline { background: transparent; color: var(--papel); border: 2px solid var(--papel); }
+.viewer :focus-visible { outline-color: var(--papel); }
+.btn:hover { filter: brightness(.94); }
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1.5rem;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: .55rem 1.1rem;
+  border-radius: 999px;
+  background: var(--papel);
+  color: var(--tinta);
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s;
+}
+.toast.show { opacity: 1; }
 
 /* ---------- celular ---------- */
 
@@ -294,6 +367,22 @@ main { padding: 0 clamp(1.25rem, 5vw, 4.5rem) 4rem; }
   .wall { grid-template-columns: 1fr; min-height: 0; }
   .wall-left { padding-top: 3rem; }
   .wall-right { background: var(--parede-cinza); padding-top: 3rem; }
-  .viewer[open] { grid-template-columns: 2.5rem 1fr 2.5rem; }
-  .viewer-nav { font-size: 2.2rem; }
+  .viewer[open] {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-areas: "top top" "fig fig" "prev next";
+  }
+  .viewer-fig { padding: 0 .75rem 1rem; }
+  .viewer img { width: 100%; max-height: calc(100dvh - 17rem); border-width: .4rem; }
+  .viewer figcaption strong { font-size: var(--step-1); }
+  .viewer-actions { width: 100%; }
+  .viewer-actions .btn { flex: 1; }
+  .viewer-nav {
+    min-height: 3.5rem;
+    border-top: 1px solid rgba(255, 253, 246, .18);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .viewer-nav.prev { border-right: 1px solid rgba(255, 253, 246, .18); }
+  .viewer-nav [aria-hidden] { font-size: 2rem; }
+  .nav-text { display: inline; }
 }

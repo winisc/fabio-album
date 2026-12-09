@@ -46,14 +46,22 @@
 
   <footer class="foot" id="foot"></footer>
 
-  <dialog class="viewer" id="viewer" aria-label="Figurinha ampliada">
-    <button class="viewer-close" id="v-close" aria-label="Fechar">×</button>
-    <button class="viewer-nav prev" id="v-prev" aria-label="Anterior">‹</button>
-    <figure>
+  <dialog class="viewer" id="viewer" aria-label="Fabio ampliado">
+    <div class="viewer-top">
+      <span class="viewer-pos" id="v-pos"></span>
+      <button class="viewer-close" id="v-close" aria-label="Fechar">×</button>
+    </div>
+    <button class="viewer-nav prev" id="v-prev" aria-label="Fabio anterior"><span aria-hidden="true">‹</span><span class="nav-text">Anterior</span></button>
+    <figure class="viewer-fig" id="v-fig">
       <img id="v-img" alt="">
       <figcaption><strong id="v-title"></strong><span id="v-meta"></span></figcaption>
+      <div class="viewer-actions">
+        <a class="btn" id="v-download" download>Baixar</a>
+        <button class="btn btn-outline" id="v-share" type="button">Compartilhar</button>
+      </div>
     </figure>
-    <button class="viewer-nav next" id="v-next" aria-label="Próxima">›</button>
+    <button class="viewer-nav next" id="v-next" aria-label="Próximo Fabio"><span class="nav-text">Próximo</span><span aria-hidden="true">›</span></button>
+    <p class="toast" id="toast" role="status" aria-live="polite"></p>
   </dialog>
 
   <script src="fabios.js"></script>

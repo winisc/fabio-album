@@ -73,7 +73,7 @@
     }
     const st = stickerEl(latest, hasToday() ? "Fabio de hoje" : "Último Fabio");
     st.style.cursor = "zoom-in";
-    st.addEventListener("click", () => openViewer(fabios, fabios.length - 1));
+    st.addEventListener("click", () => openInOrder(latest));
     today.append(st);
   }
 
@@ -127,8 +127,19 @@
   }
 
   // ---------- grade ----------
+  // no celular (uma coluna) a lista vai do mais recente para o primeiro
+  const mobile = matchMedia("(max-width: 760px)");
+  mobile.addEventListener("change", () => renderGrid());
+
+  // abre o visualizador na mesma ordem em que a grade aparece na tela
+  function openInOrder(f) {
+    const list = mobile.matches ? [...fabios].reverse() : fabios;
+    openViewer(list, list.indexOf(f));
+  }
+
   function renderGrid() {
     visible = query ? fabios.filter((f) => norm(f.tema).includes(query)) : fabios;
+    if (mobile.matches) visible = [...visible].reverse();
     const grid = $("grid");
     grid.replaceChildren();
 
@@ -136,7 +147,7 @@
       const li = document.createElement("li");
       const btn = document.createElement("button");
       btn.className = "stick-btn";
-      btn.setAttribute("aria-label", `Ver figurinha ${f.num}, ${f.tema}, em tamanho ampliado`);
+      btn.setAttribute("aria-label", `Ver Fabio nº ${f.num}, ${f.tema}, em tamanho ampliado`);
       btn.append(stickerEl(f));
       btn.addEventListener("click", () => openViewer(visible, i));
       li.append(btn);
@@ -161,6 +172,11 @@
   const viewer = $("viewer");
   let vList = [];
   let vIdx = 0;
+  let vFile = null; // imagem já baixada, para compartilhar o arquivo na hora do toque
+
+  const slugify = (t) => norm(t).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const fileName = (f) => `fabio-${f.num}-${slugify(f.tema)}.jpg`;
+  const linkTo = (f) => `${location.origin}${location.pathname}#fabio-${f.num}`;
 
   function openViewer(list, idx) {
     vList = list;
@@ -173,23 +189,87 @@
     $("v-img").src = f.src;
     $("v-img").alt = `Fabio como ${f.tema}`;
     $("v-title").textContent = f.tema;
-    $("v-meta").textContent = `Figurinha ${f.num}, ${fmtDate(f.data)}`;
+    $("v-meta").textContent = `Fabio nº ${f.num}, ${fmtDate(f.data)}`;
+    $("v-pos").textContent = vList.length > 1 ? `${vIdx + 1} de ${vList.length}` : "";
     $("v-prev").hidden = $("v-next").hidden = vList.length < 2;
+    $("v-download").href = f.src;
+    $("v-download").download = fileName(f);
+    history.replaceState(null, "", `#fabio-${f.num}`);
+
+    // baixa a imagem já, para o "Compartilhar" mandar o arquivo sem esperar
+    vFile = null;
+    if (canPoll && navigator.canShare) {
+      fetch(f.src)
+        .then((r) => r.blob())
+        .then((b) => {
+          const file = new File([b], fileName(f), { type: b.type || "image/jpeg" });
+          if (vList[vIdx] === f && navigator.canShare({ files: [file] })) vFile = file;
+        })
+        .catch(() => {});
+    }
+  }
+
+  let toastTimer;
+  function toast(msg) {
+    $("toast").textContent = msg;
+    $("toast").classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => $("toast").classList.remove("show"), 2200);
+  }
+
+  async function share() {
+    const f = vList[vIdx];
+    const title = `Fabio nº ${f.num}: ${f.tema}`;
+    const url = linkTo(f);
+    try {
+      if (vFile) return await navigator.share({ files: [vFile], title, text: `${title}\n${url}` });
+      if (navigator.share) return await navigator.share({ title, text: title, url });
+      await navigator.clipboard.writeText(url);
+      toast("Link copiado");
+    } catch (e) {
+      if (e.name !== "AbortError") toast("Não deu para compartilhar. Tente baixar a imagem.");
+    }
   }
 
   $("v-prev").addEventListener("click", () => show(vIdx - 1));
   $("v-next").addEventListener("click", () => show(vIdx + 1));
   $("v-close").addEventListener("click", () => viewer.close());
+  $("v-share").addEventListener("click", share);
+  viewer.addEventListener("close", () => history.replaceState(null, "", location.pathname + location.search));
   viewer.addEventListener("click", (e) => {
-    if (e.target === viewer || e.target.tagName === "FIGURE") viewer.close();
+    if (e.target === viewer || e.target === $("v-fig")) viewer.close();
   });
   viewer.addEventListener("keydown", (e) => {
     if (e.key === "ArrowLeft") show(vIdx - 1);
     if (e.key === "ArrowRight") show(vIdx + 1);
   });
 
+  // arrastar o dedo para os lados troca de Fabio
+  let touchX = null;
+  let touchY = null;
+  $("v-fig").addEventListener("touchstart", (e) => {
+    touchX = e.touches[0].clientX;
+    touchY = e.touches[0].clientY;
+  }, { passive: true });
+  $("v-fig").addEventListener("touchend", (e) => {
+    if (touchX === null || vList.length < 2) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    const dy = e.changedTouches[0].clientY - touchY;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) show(vIdx + (dx < 0 ? 1 : -1));
+    touchX = touchY = null;
+  }, { passive: true });
+
+  // link direto (…#fabio-3) abre aquele Fabio
+  function openFromHash() {
+    const m = location.hash.match(/^#fabio-(\d+)$/);
+    const i = m ? Number(m[1]) - 1 : -1;
+    if (fabios[i]) openInOrder(fabios[i]);
+  }
+  window.addEventListener("hashchange", openFromHash);
+
   // ---------- início ----------
   setData(window.FABIOS || { fabios: [] });
+  openFromHash();
   nextPollAt = Date.now() + POLL_WAITING_MS; // a lista acabou de carregar com a página
   tick();
   setInterval(tick, 1000);
