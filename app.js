@@ -60,7 +60,7 @@
 
   function renderHeader() {
     const n = fabios.length;
-    $("count").textContent = `${n} ${n === 1 ? "figurinha adicionada" : "figurinhas adicionadas"} à coleção.`;
+    $("count").textContent = `${n} ${n === 1 ? "Fabio adicionado" : "Fabios adicionados"} à coleção.`;
 
     const latest = fabios.at(-1);
     const today = $("today");
