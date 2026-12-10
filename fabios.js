@@ -115,7 +115,12 @@ window.FABIOS = {
    "src": "img/2026-12-10-1000-monge-shaolin.jpg",
    "tema": "Monge shaolin",
    "data": "2026-12-10T10:00"
+  },
+  {
+   "src": "img/2026-12-10-1333-telemarketing.jpg",
+   "tema": "Telemarketing",
+   "data": "2026-12-10T13:33"
   }
  ],
- "atualizado": "2026-12-10T10:00"
+ "atualizado": "2026-12-10T13:33"
 };
