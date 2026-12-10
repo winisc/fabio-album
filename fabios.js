@@ -120,7 +120,12 @@ window.FABIOS = {
    "src": "img/2026-12-10-1333-telemarketing.jpg",
    "tema": "Telemarketing",
    "data": "2026-12-10T13:33"
+  },
+  {
+   "src": "img/2026-12-10-1335-natalino.jpg",
+   "tema": "Natalino",
+   "data": "2026-12-10T13:35"
   }
  ],
- "atualizado": "2026-12-10T13:33"
+ "atualizado": "2026-12-10T13:35"
 };
