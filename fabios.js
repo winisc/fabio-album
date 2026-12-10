@@ -125,7 +125,12 @@ window.FABIOS = {
    "src": "img/2026-12-10-1335-natalino.jpg",
    "tema": "Natalino",
    "data": "2026-12-10T13:35"
+  },
+  {
+   "src": "img/2026-12-10-1337-judeu.jpg",
+   "tema": "Judeu",
+   "data": "2026-12-10T13:37"
   }
  ],
- "atualizado": "2026-12-10T13:35"
+ "atualizado": "2026-12-10T13:37"
 };
