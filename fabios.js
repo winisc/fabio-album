@@ -110,7 +110,12 @@ window.FABIOS = {
    "src": "img/2026-12-09-1806-motoboy-de-delivery.jpg",
    "tema": "Motoboy de delivery",
    "data": "2026-12-09T18:06"
+  },
+  {
+   "src": "img/2026-12-10-1000-monge-shaolin.jpg",
+   "tema": "Monge shaolin",
+   "data": "2026-12-10T10:00"
   }
  ],
- "atualizado": "2026-12-09T19:46"
+ "atualizado": "2026-12-10T10:00"
 };
