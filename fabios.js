@@ -140,7 +140,12 @@ window.FABIOS = {
    "src": "img/2026-12-11-0008-jamaicano.jpg",
    "tema": "Jamaicano",
    "data": "2026-12-11T00:08"
+  },
+  {
+   "src": "img/2026-12-11-0012-2d3d.jpg",
+   "tema": "2d3d",
+   "data": "2026-12-11T00:12"
   }
  ],
- "atualizado": "2026-12-11T00:08"
+ "atualizado": "2026-12-11T00:12"
 };
