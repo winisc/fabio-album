@@ -150,7 +150,12 @@ window.FABIOS = {
    "src": "img/2026-12-11-0013-cuzao.jpg",
    "tema": "Cuzão",
    "data": "2026-12-11T00:13"
+  },
+  {
+   "src": "img/2026-12-11-1000-escoces-de-kilt.jpg",
+   "tema": "Escocês de kilt",
+   "data": "2026-12-11T10:00"
   }
  ],
- "atualizado": "2026-12-11T00:13"
+ "atualizado": "2026-12-11T10:00"
 };
