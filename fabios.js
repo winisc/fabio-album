@@ -135,7 +135,12 @@ window.FABIOS = {
    "src": "img/2026-12-11-0005-bolsonaro.jpg",
    "tema": "Bolsonaro",
    "data": "2026-12-11T00:05"
+  },
+  {
+   "src": "img/2026-12-11-0008-jamaicano.jpg",
+   "tema": "Jamaicano",
+   "data": "2026-12-11T00:08"
   }
  ],
- "atualizado": "2026-12-11T00:05"
+ "atualizado": "2026-12-11T00:08"
 };
