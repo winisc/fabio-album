@@ -145,7 +145,12 @@ window.FABIOS = {
    "src": "img/2026-12-11-0012-2d3d.jpg",
    "tema": "2d3d",
    "data": "2026-12-11T00:12"
+  },
+  {
+   "src": "img/2026-12-11-0013-cuzao.jpg",
+   "tema": "Cuzão",
+   "data": "2026-12-11T00:13"
   }
  ],
- "atualizado": "2026-12-11T00:12"
+ "atualizado": "2026-12-11T00:13"
 };
